@@ -1,0 +1,34 @@
+// user.proto
+syntax = "proto3";
+
+option java_multiple_files = true;
+option java_package = "com.lww.grpc.user";
+option java_outer_classname = "UserProto";
+
+package user;
+
+service UserService {
+    rpc GetUser (UserRequest) returns (UserResponse);
+    rpc CreateUser (CreateUserRequest) returns (UserResponse);
+}
+
+message User {
+    int32 id = 1;
+    string name = 2;
+    string email = 3;
+}
+
+message UserRequest {
+    int32 user_id = 1;
+}
+
+message CreateUserRequest {
+    string name = 1;
+    string email = 2;
+}
+
+message UserResponse {
+    User user = 1;
+    bool success = 2;
+    string message = 3;
+}
